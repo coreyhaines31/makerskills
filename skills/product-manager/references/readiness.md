@@ -17,6 +17,7 @@ Before calling it ready, exercise these failure modes: denied actor, revoked acc
 ## Readiness inventory
 
 - **Core journeys:** success plus the important denial, error and recovery cases.
+- **UI quality:** the checks in `ui-quality.md` the profile warrants (keyboard, latency, loading, reduced motion, worst-case data, contextual help). Reading code never passes one; a recorded or scripted run does.
 - **Trust:** authorization and tenant isolation, secrets, sessions, input and uploads, consent, privacy, data lifecycle. Unresolved risks have an owner.
 - **Billing / AI** (if applicable): entitlements, limits, signed idempotent webhooks, failure handling.
 - **Performance:** representative baselines and bottlenecks, not one universal score.
