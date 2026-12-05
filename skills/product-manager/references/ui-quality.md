@@ -90,6 +90,7 @@ Then state:
 | Motion inventory | Each animation: what it explains, duration, origin, reduced-motion variant. Anything not on the list doesn't animate |
 | Contextual help placements | Control → inline helper text, tooltip (name + shortcut), status cue, or none, and why |
 | Color and type | Token source, contrast targets in every theme, where tabular numbers apply |
+| Themes | Light and dark both ship, with a Light / Dark / System control (default System, saved, no flash on first paint), for the app and its marketing site. Single-theme only with the owner's opt-out and reason recorded here |
 | Component and behavior source | shadcn/ui, UI SDK, cmdk or custom, per component, with version and any beta risk |
 
 ## Check and audit: UI checks with evidence
@@ -104,6 +105,7 @@ Statuses follow `readiness.md` (pass / gap / not assessed / justified N/A). **Re
 | Loading states | A throttled-network recording: no flicker on fast responses, skeletons without layout shift, >10 s shows progress and cancel | Blank screen, flicker, "No results" before data, a spinner with no end |
 | Accessibility | axe or Lighthouse on key screens with the score, tool version and revision, plus one screen-reader pass of the key journey. Generated or design-exported code gets the same check; looking exact isn't evidence | Any serious violation on an essential journey (needs an explicit decision, per `standards.md`) |
 | Contrast and color tokens | Token check of every surface/text pair in every theme: text 4.5:1, control edges and focus 3:1 against each surface they sit on, status fill and text tones both. A token-only lint over the UI code: N files scanned, 0 raw hex/`rgb()`/`hsl()`, palette classes or raw radii outside the theme | Any pair below target, a raw value outside the theme, or a library default taken on trust |
+| Theme control | A scripted run in both themes of the key screens and the marketing pages (screenshots), with the OS scheme emulated as light and then dark, the control switching each theme and surviving a reload, and a throttled first load with no wrong-theme flash. Contrast runs per theme | **Blocking gap** when the app or marketing site ships one theme and the spec has no recorded owner opt-out (dark-only passing contrast doesn't change that). Also a gap: no visible control, System isn't the default, the choice doesn't persist, or the wrong theme flashes first. "Justified N/A" never covers a missing theme without the opt-out |
 | Worst-case data | **break-ui** or a fixture with long strings, zero, one, thousands, RTL and other locales; screenshots | Overflow, clipped text with no way to read it, broken plurals or layout |
 | Reduced motion | A run with `prefers-reduced-motion` emulated | Motion still plays, or motion was the only cue |
 | Responsive | Screenshots at mobile, laptop and ultra-wide (zoom to 50%) ([Vercel](https://vercel.com/design/guidelines#responsive-coverage)) | Layout breaks or content is unreachable |
