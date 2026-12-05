@@ -1,10 +1,10 @@
 # UI from source: poteto's words and what well-made repos do
 
-`ui-quality.md` sets the bar from what teams say about their UI. This file adds two things: poteto's twelve words turned into spec lines and checks, and rules read from the source of UIs people point to, each linked to the lines read at a pinned commit. Licenses are noted. Nothing here is copied code. Where a rule is this skill's reading rather than the source's, it says **extrapolated**.
+`ui-quality.md` sets the bar from what teams say about their UI. This file adds two things: the twelve words from Lauren (@poteto) turned into spec lines and checks, and rules read from the source of UIs people point to, each linked to the lines read at a pinned commit. Licenses are noted. Nothing here is copied code. Where a rule is this skill's reading rather than the source's, it says **extrapolated**.
 
 ## Poteto's twelve words applied
 
-poteto posted a word list, not a rulebook: "learn new words. you can only ask for what you can imagine" ([post](https://x.com/poteto/status/2128224903812006072)). The ideas below paraphrase each card's "The idea" line from the carousel @vineerpasam made of the list ([cards](https://x.com/vineerpasam/status/2128435023389081741)). The right column is how this skill applies them, so all of it is extrapolated. The four systems words become evidence and flow checks.
+Lauren posted a word list, not a rulebook: "learn new words. you can only ask for what you can imagine" ([post](https://x.com/poteto/status/2128224903812006072)). The ideas below paraphrase each card's "The idea" line from the carousel @vineerpasam made of the list ([cards](https://x.com/vineerpasam/status/2128435023389081741)). The right column is how this skill applies them, so all of it is extrapolated. The four systems words become evidence and flow checks.
 
 | Word | The card's idea | Applied to the PM skill (extrapolated) |
 |---|---|---|
@@ -21,7 +21,7 @@ poteto posted a word list, not a rulebook: "learn new words. you can only ask fo
 | Linearizability | Once something is confirmed, the whole system agrees it happened | After a confirmed write, every surface (list, detail, counts, badges) shows the new value, and optimistic state settles to the server's. Check: Confirmed writes agree |
 | Vacuously true | "All passed" means nothing until you know how many there were | Every pass states its count. Zero journeys run, zero pages scanned or zero files linted is *not assessed*, and axe "0 violations" on 0 pages isn't a pass. Folded into `ui-quality.md`'s evidence rule |
 
-The same idea runs through poteto's pstack principles: verify against the real artifact, not a proxy ([pstack](https://github.com/cursor/plugins/tree/main/pstack)). That's why a recorded run is the evidence and reading code isn't.
+The same idea runs through her pstack principles: verify against the real artifact, not a proxy ([pstack](https://github.com/cursor/plugins/tree/main/pstack)). That's why a recorded run is the evidence and reading code isn't.
 
 ## What the repos show
 
@@ -92,9 +92,9 @@ Loopo is one of nine design systems in Ingot UI ([ingotui.com/systems/loopo](htt
 
 Read at the commits in the links. Licenses are from each repo's LICENSE file.
 
-- poteto, the word list: https://x.com/poteto/status/2128224903812006072
+- Lauren (@poteto), the word list: https://x.com/poteto/status/2128224903812006072
 - The twelve cards (@vineerpasam): https://x.com/vineerpasam/status/2128435023389081741
-- poteto's pstack principles: https://github.com/cursor/plugins/tree/main/pstack
+- Lauren's (@poteto) pstack principles: https://github.com/cursor/plugins/tree/main/pstack
 - Loopo / Ingot UI: https://ingotui.com/systems/loopo; source: https://github.com/jubayer910/foundryui (no license; cited only)
 - sonner (MIT): https://github.com/emilkowalski/sonner
 - vaul (MIT): https://github.com/emilkowalski/vaul

@@ -74,7 +74,7 @@ Then pick a **platform profile** and **stack**. Read `references/standards.md`. 
 
 ## Step 2 — Design the experience
 
-Read `references/ux.md` and `references/ui-quality.md` (plus `references/ui-from-source.md` for poteto's twelve words and the rules and checks read from well-made repos). For each critical journey, name:
+Read `references/ux.md` and `references/ui-quality.md` (plus `references/ui-from-source.md` for the twelve words from Lauren (@poteto) and the rules and checks read from well-made repos). For each critical journey, name:
 
 - the happy path, and the one primary action at each step
 - every state: empty, invalid, denied, sending, partial, timeout/failure, offline, success, recovery (mark the ones that can't happen as N/A, e.g. offline for a local-only app). Two-sided products get journeys per audience

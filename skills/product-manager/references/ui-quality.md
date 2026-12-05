@@ -1,6 +1,6 @@
 # UI quality: the bar, the spec and the proof
 
-`ux.md` makes sure every state exists and help sits where people hesitate. This file sets the bar for how the product *feels*: fast, calm, keyboard-friendly, forgiving. It's drawn from teams whose UI people point to (Linear, Figma, Notion, Stripe, Vercel, Raycast, Apple), and every rule links its source. Depth lives in the design skills routed from `ux.md`. This file says what "good" means and what evidence proves it. `ui-from-source.md` adds poteto's twelve words as spec lines and checks, plus rules read from the source of sonner, vaul, cmdk, shadcn/ui, tldraw, Twenty, Midday and Loopo.
+`ux.md` makes sure every state exists and help sits where people hesitate. This file sets the bar for how the product *feels*: fast, calm, keyboard-friendly, forgiving. It's drawn from teams whose UI people point to (Linear, Figma, Notion, Stripe, Vercel, Raycast, Apple), and every rule links its source. Depth lives in the design skills routed from `ux.md`. This file says what "good" means and what evidence proves it. `ui-from-source.md` adds the twelve words from Lauren (@poteto) as spec lines and checks, plus rules read from the source of sonner, vaul, cmdk, shadcn/ui, tldraw, Twenty, Midday and Loopo.
 
 ## The bar
 

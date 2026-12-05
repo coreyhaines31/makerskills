@@ -13,7 +13,7 @@
 9. **No fake activity, urgency, traction or consent.** Label sample data. No dark-pattern cancellation.
 10. **Light and dark, and the user picks.** A web app and its marketing site ship both a light and a dark theme, with a visible Light / Dark / System control. Default to System (`prefers-color-scheme`; native apps follow the OS appearance). Save the choice to the account when signed in, otherwise locally, and apply it before first paint so the page doesn't flash the wrong theme. The marketing site gets the same control, in the header or footer. Dark-only or light-only is allowed only when the owner explicitly opts out, and the opt-out is written in the spec with the reason. Without that record it's a gap, and "we only designed one theme" isn't a reason.
 11. **Heuristics propose, observation proves.** Walk through first-use, return, keyboard and recovery journeys with realistic fixtures.
-12. **Set the UI bar.** Latency budgets, optimistic vs pending actions, keyboard and command menu, density, motion, menus and the UI checks that prove them are in `ui-quality.md`, with sources. Rules read from open-source UIs, and poteto's words applied, are in `ui-from-source.md`.
+12. **Set the UI bar.** Latency budgets, optimistic vs pending actions, keyboard and command menu, density, motion, menus and the UI checks that prove them are in `ui-quality.md`, with sources. Rules read from open-source UIs, and the words from Lauren (@poteto) applied, are in `ui-from-source.md`.
 
 ## Contextual help: use it aggressively
 
