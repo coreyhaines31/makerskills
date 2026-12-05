@@ -13,7 +13,7 @@
 9. **No fake activity, urgency, traction or consent.** Label sample data. No dark-pattern cancellation.
 10. **Light and dark means the user picks.** If the app or its marketing site ships both, give a visible Light / Dark / System control. Default to System (`prefers-color-scheme`, or the OS appearance on native). Save the choice to the account when signed in, otherwise locally, and apply it before first paint so the page doesn't flash the wrong theme. A marketing site gets the same override, in the header or footer. A product that ships one theme needs no toggle.
 11. **Heuristics propose, observation proves.** Walk through first-use, return, keyboard and recovery journeys with realistic fixtures.
-12. **Set the UI bar.** Latency budgets, optimistic vs pending actions, keyboard and command menu, density, motion, menus and the UI checks that prove them are in `ui-quality.md`, with sources.
+12. **Set the UI bar.** Latency budgets, optimistic vs pending actions, keyboard and command menu, density, motion, menus and the UI checks that prove them are in `ui-quality.md`, with sources. Rules read from open-source UIs, and poteto's words applied, are in `ui-from-source.md`.
 
 ## Contextual help: use it aggressively
 

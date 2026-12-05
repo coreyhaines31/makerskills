@@ -1,6 +1,6 @@
 # UI quality: the bar, the spec and the proof
 
-`ux.md` makes sure every state exists and help sits where people hesitate. This file sets the bar for how the product *feels*: fast, calm, keyboard-friendly, forgiving. It's drawn from teams whose UI people point to (Linear, Figma, Notion, Stripe, Vercel, Raycast, Apple), and every rule links its source. Depth lives in the design skills routed from `ux.md`. This file says what "good" means and what evidence proves it.
+`ux.md` makes sure every state exists and help sits where people hesitate. This file sets the bar for how the product *feels*: fast, calm, keyboard-friendly, forgiving. It's drawn from teams whose UI people point to (Linear, Figma, Notion, Stripe, Vercel, Raycast, Apple), and every rule links its source. Depth lives in the design skills routed from `ux.md`. This file says what "good" means and what evidence proves it. `ui-from-source.md` adds poteto's twelve words as spec lines and checks, plus rules read from the source of sonner, vaul, cmdk, shadcn/ui, tldraw, Twenty, Midday and Loopo.
 
 ## The bar
 
@@ -51,7 +51,7 @@ Each rule is the standard; the bullets are the specifics and where they come fro
 9. **Menus, popovers and tooltips forgive the pointer.**
    - Submenus survive a diagonal pointer path. Diego Haz tested four approaches and only a "safe polygon" (pointer to all four corners of the popup, redrawn on every move, ~50 ms settle) passed every path; a 500 ms close delay made menus feel slow ([diegohaz](https://x.com/diegohaz/status/2128298193737965651)). Linear and Notion use safe areas on submenus, and Figma uses one so its AI entry point doesn't vanish on the way to it ([Linear](https://www.youtube.com/watch?v=icRjQePEa_A), [Notion](https://www.youtube.com/watch?v=b00sgRR_Vc0), [Figma](https://www.youtube.com/watch?v=5t8dh3DSdBk) videos).
    - Don't reorder a list while someone is selecting in it. Linear's label picker leaves a toggled item in place until the menu reopens.
-   - Delay the first tooltip in a group; its neighbours show instantly ([Vercel](https://vercel.com/design/guidelines#tooltip-timing); Linear does the same).
+   - Delay the first tooltip in a group; its neighbours show instantly ([Vercel](https://vercel.com/design/guidelines#tooltip-timing); Linear does the same). shadcn/ui's `TooltipProvider` defaults to 0 ms, so set it.
    - Hit targets are at least 24 px, 44 px on mobile ([Vercel](https://vercel.com/design/guidelines#match-visual-hit-targets)). Esc closes the innermost layer and focus goes back where it came from ([Vercel](https://vercel.com/design/guidelines#manage-focus)).
 
 10. **Contextual guidance: inline first, tooltips name things.**
@@ -85,7 +85,7 @@ Then state:
 |---|---|
 | Latency budget | Per primary action: feedback target (≤100 ms for direct manipulation), completion target (mutations <500 ms), and whether it's **optimistic** or **pending** |
 | Keyboard map | Shortcuts for the top actions, command menu scope (which objects and actions it reaches), focus order, what Esc does at each layer |
-| State table | Per screen, from `ux.md`, plus sparse and dense, and the loading timing (show-delay, minimum duration, >10 s progress and cancel) |
+| State table | Per screen, from `ux.md`, plus sparse and dense, the loading timing (show-delay, minimum duration, >10 s progress and cancel), and a degraded state for each part that depends on another service (what hides, what keeps working) |
 | Density target | Who uses it daily, compact or comfortable, and what recedes |
 | Motion inventory | Each animation: what it explains, duration, origin, reduced-motion variant. Anything not on the list doesn't animate |
 | Contextual help placements | Control → inline helper text, tooltip (name + shortcut), status cue, or none, and why |
@@ -94,16 +94,16 @@ Then state:
 
 ## Check and audit: UI checks with evidence
 
-Statuses follow `readiness.md` (pass / gap / not assessed / justified N/A). **Reading code never passes an interaction check. A recorded or scripted run at a stated revision does.** For agent-built features, run Rasmic's verifier loop: preview link → an agent exercises the feature while recording → pass or fail → loop until it passes → PR and human review ([Rasmic](https://x.com/Rasmic/status/2128351848272728276)). The recording is the evidence.
+Statuses follow `readiness.md` (pass / gap / not assessed / justified N/A). **Reading code never passes an interaction check. A recorded or scripted run at a stated revision does.** Every pass states its count (journeys run, pages scanned, files linted). A check that ran on nothing is *not assessed*: axe "0 violations" on 0 pages isn't a pass. For agent-built features, run Rasmic's verifier loop: preview link → an agent exercises the feature while recording → pass or fail → loop until it passes → PR and human review ([Rasmic](https://x.com/Rasmic/status/2128351848272728276)). The recording is the evidence.
 
 | Check | Passes with | Gap when |
 |---|---|---|
 | Keyboard-only journeys | A recorded or scripted (Playwright) keyboard-only run of each critical journey, focus visible at every step | A step needs a pointer, focus is lost, trapped or hidden under a sticky element |
 | Input → feedback latency | A performance trace with CPU throttling (e.g. 4×): input event to next paint for each primary action, plus mutation round trip, compared with the budget | A primary action misses its budget (state the numbers) |
-| Optimistic rollback | A forced failure (offline or mocked 500) shows an error and rolls back or offers Undo | Silent loss, or the UI keeps showing success |
+| Optimistic rollback | A forced failure (offline or mocked 500) shows an error and rolls back the record and every list, board or count it touched, or offers Undo | Silent loss, a silent rollback, or the UI keeps showing success |
 | Loading states | A throttled-network recording: no flicker on fast responses, skeletons without layout shift, >10 s shows progress and cancel | Blank screen, flicker, "No results" before data, a spinner with no end |
-| Accessibility | axe or Lighthouse on key screens with the score, tool version and revision, plus one screen-reader pass of the key journey | Any serious violation on an essential journey (needs an explicit decision, per `standards.md`) |
-| Contrast | Token check in every theme: text 4.5:1, control edges and focus 3:1 | Any pair below target |
+| Accessibility | axe or Lighthouse on key screens with the score, tool version and revision, plus one screen-reader pass of the key journey. Generated or design-exported code gets the same check; looking exact isn't evidence | Any serious violation on an essential journey (needs an explicit decision, per `standards.md`) |
+| Contrast and color tokens | Token check of every surface/text pair in every theme: text 4.5:1, control edges and focus 3:1 against each surface they sit on, status fill and text tones both. A token-only lint over the UI code: N files scanned, 0 raw hex/`rgb()`/`hsl()`, palette classes or raw radii outside the theme | Any pair below target, a raw value outside the theme, or a library default taken on trust |
 | Worst-case data | **break-ui** or a fixture with long strings, zero, one, thousands, RTL and other locales; screenshots | Overflow, clipped text with no way to read it, broken plurals or layout |
 | Reduced motion | A run with `prefers-reduced-motion` emulated | Motion still plays, or motion was the only cue |
 | Responsive | Screenshots at mobile, laptop and ultra-wide (zoom to 50%) ([Vercel](https://vercel.com/design/guidelines#responsive-coverage)) | Layout breaks or content is unreachable |
