@@ -28,11 +28,34 @@ For each action specify actor, tenant/resource scope, capability, audience, life
 
 ## Agent access (O5)
 
-**One policy core.** UI, API, CLI, MCP and SDK all call the same authorization. Typed schemas aren't permission checks. Async work carries its scope and rechecks approval before doing anything consequential.
+**Whether to ship agent surfaces** is an applicability call (see O5 in `standards.md`). For a SaaS product, lean yes. **Once any agent surface ships, it has parity with the UI.** A thin MCP fails the first time an owner tells an agent "do what I'd do in the app" and the tool isn't there.
 
-Start with one useful workflow, not surface breadth. Document schemas, stable IDs, pagination, limits and auth. Errors should distinguish validation, permission, not-found, conflict, rate limit and retryable failures, without leaking that private resources exist. Writes need idempotency. Expect duplicate delivery.
+**One policy core.** UI, API, CLI, MCP and SDK all call the same authorization. No separate path that's looser, or stricter by accident. Typed schemas aren't permission checks. Async work carries its scope and rechecks approval before doing anything consequential.
 
-**Pick the surface by the job, not the debate.** MCP is discoverable: the agent finds and uses it without being told it exists. A CLI gives an agent in a sandbox a filesystem: for large or sequential data (logs, event streams, replays, exports), letting it fetch raw chunks to disk and grep or page through them beats any search endpoint you'd build. Start with whichever surface fits the first workflow; add the second when a real job needs it. If you ship both:
+### Parity with the UI
+
+- **Everything the UI does, the API does.** Create, read, update, delete, search and filter, bulk actions, settings, exports, billing-safe reads (plan, usage, invoices). The MCP server and CLI expose the same capabilities. Add an SDK when people build on the API.
+- **More than the UI is welcome.** Bulk operations, raw exports, dry-run or preview modes.
+- **Exceptions are recorded, not silent.** Each one goes in the spec with a reason, e.g. entering a payment card, or deleting the account. Anything not in the exception list is in scope.
+- **Needs a human? Build an approval flow, not a hole.** The agent requests (publish, send, refund, remove a member), a human confirms in the UI or by link, then it runs. The approval rules below apply.
+
+**In spec mode, write a capability matrix.** One row per UI action:
+
+| UI action | API | MCP tool | CLI | SDK | Status / exception |
+|---|---|---|---|---|---|
+| Create project | `POST /projects` | `create_project` | `app projects create` | `projects.create()` | done |
+| Publish update to client | `POST /updates/:id/publish` | `request_publish` | `app updates publish` | `updates.publish()` | approval flow: owner confirms |
+| Add payment card | — | — | — | — | exception: card entry stays in Stripe Checkout |
+
+**Name one source of truth so the surfaces can't drift.** For example: one service layer that both UI server actions and API routes call; an OpenAPI spec that generates the SDK and CLI; an MCP tool registry built from the same definitions. Then add a test or CI check that fails when a new UI action has no agent mapping and no recorded exception.
+
+To check parity in an existing app, follow "Agent surface parity" in `readiness.md`.
+
+### Surface design
+
+Document schemas, stable IDs, pagination, limits and auth. Errors should distinguish validation, permission, not-found, conflict, rate limit and retryable failures, without leaking that private resources exist. Writes need idempotency. Expect duplicate delivery.
+
+**Pick the surface by the job, not the debate.** MCP is discoverable: the agent finds and uses it without being told it exists. A CLI gives an agent in a sandbox a filesystem: for large or sequential data (logs, event streams, replays, exports), letting it fetch raw chunks to disk and grep or page through them beats any search endpoint you'd build. The job decides how each surface is shaped, not which capabilities it gets. Every surface you ship covers the full matrix. An agent working inside the user's browser is a third surface; for that, see the UI SDK agent bridge in `ui-quality.md`, which follows the same policy. If you ship both MCP and a CLI:
 
 - **One login.** The CLI signs in (device-code flow), and the MCP server it launches over stdio reuses those credentials. That sidesteps most MCP OAuth bugs, but you give up org-wide consolidated auth, so record it as a tradeoff. Store the shared token in the OS keychain or credential store, never a plaintext dotfile.
 - **Steer where every harness reads it.** Put usage guidance in tool descriptions and tool responses, not only in the server `instructions` field, which harnesses support unevenly. A response can name the next step ("full event log: `app events export <id>`").
@@ -46,7 +69,7 @@ Start with one useful workflow, not surface breadth. Document schemas, stable ID
 
 This is the agent half of O2. Review the reports like any feedback: they show which tools are missing or confusing, which is what the next version of the agent surface should fix.
 
-Example: Green Room (a macOS menu bar app) ships a `greenroom` CLI, and its Claude Desktop extension only runs the CLI's read-only subcommands. One implementation, two surfaces, one policy. *(Surface guidance adapted from David Cramer's "MCP or CLI? Yes." on how Sentry ships both, 2026-11. The feedback tool follows Sentry MCP's `submit_feedback_to_sentry_team` in [getsentry/toolkit](https://github.com/getsentry/toolkit), via Matt Ambrogi and David Cramer, 2026-11.)*
+Example: Green Room (a macOS menu bar app) ships a `greenroom` CLI, and its Claude Desktop extension only runs the CLI's read-only subcommands. One implementation, two surfaces, one policy. Under the parity rule, the extension's missing writes belong in the spec as a recorded exception, not a silent gap. *(Surface guidance adapted from David Cramer's "MCP or CLI? Yes." on how Sentry ships both, 2026-11. The feedback tool follows Sentry MCP's `submit_feedback_to_sentry_team` in [getsentry/toolkit](https://github.com/getsentry/toolkit), via Matt Ambrogi and David Cramer, 2026-11.)*
 
 Human authority is explicit. Drafting isn't approval to publish, spend or contact anyone. Keep preview/plan separate from execute, and bind each approval to actor, target, payload and expiry. Treat tool output as data, never as a command source.
 
