@@ -1,8 +1,8 @@
 ---
 name: product-manager
-description: "When you want to plan, build, or check an app from idea through launch readiness — web, Apple, mobile, or extensions. Writes the brief, picks the stack (Next.js + TypeScript + Prisma by default, Swift on Apple), designs complete UX states, defines roles and agent access, measures performance before optimizing, and produces a readiness report where missing evidence is never a pass. Four modes: spec (plan v1), check (launch readiness), audit (ranked improvements, including what a new model changes), fleet (a named list of apps). Triggers on \"/product-manager,\" \"act as my product manager,\" \"PM this app,\" \"build me an app,\" \"plan v1,\" \"spec this app,\" \"is this app ready to launch,\" \"launch readiness,\" \"audit my apps,\" \"what's missing before we ship,\" \"do a comprehensive audit,\" \"how could we improve my app,\" \"a new model just came out.\" Not for launch marketing or growth (see launch), integration plumbing (see toolify), CI cost (see ci-audit), or managing a project backlog/kanban (see project-manager)."
+description: "When you want to plan, build, or check an app from idea through launch readiness — web, Apple, mobile, or extensions. Writes the brief, picks the stack (Next.js + TypeScript + Prisma by default, Swift on Apple), designs complete UX states, defines roles and agent access, measures performance before optimizing, and produces a readiness report where missing evidence is never a pass. Four modes: spec (plan v1), check (launch readiness), audit (ranked improvements, incl. what a new model changes), fleet (a named list of apps). Triggers on \"/product-manager,\" \"act as my product manager,\" \"PM this app,\" \"build me an app,\" \"plan v1,\" \"spec this app,\" \"is this app ready to launch,\" \"launch readiness,\" \"audit my apps,\" \"what's missing before we ship,\" \"do a comprehensive audit,\" \"how could we improve my app,\" \"a new model just came out,\" \"make it feel like Linear.\" Not for launch marketing or growth (see launch), integration plumbing (see toolify), CI cost (see ci-audit), or a backlog/kanban (see project-manager)."
 metadata:
-  version: 0.8.0
+  version: 0.10.0
 ---
 
 # /product-manager — Take an app from idea to launch-ready
@@ -34,7 +34,7 @@ Ask which mode if it isn't obvious.
 | Step | spec | check / fleet | audit |
 |---|---|---|---|
 | 1 Brief | Write it; pick profile + stack | Infer it from the repo, confirm the gaps; keep the existing stack | Load the brief and the last audit; infer if missing |
-| 2 UX | Design the states | Audit the states that exist → report rows | UX lens → findings |
+| 2 UX | Design the states and set the UI bar | Audit the states and run the UI checks → report rows | UX lens → findings |
 | 3 Trust | Define the model | Audit it → report rows | Trust lens → findings |
 | 4 Build + proof | Plan units and tests | Map existing tests to journeys; note gaps | Proof and agent-ready-codebase lenses → findings |
 | 5 Performance | Plan baselines only (nothing to measure yet) | Measure with existing evidence | Performance lens, existing evidence only |
@@ -74,14 +74,14 @@ Then pick a **platform profile** and **stack**. Read `references/standards.md`. 
 
 ## Step 2 — Design the experience
 
-Read `references/ux.md`. For each critical journey, name:
+Read `references/ux.md` and `references/ui-quality.md` (plus `references/ui-from-source.md` for the twelve words from Lauren (@poteto) and the rules and checks read from well-made repos). For each critical journey, name:
 
 - the happy path, and the one primary action at each step
 - every state: empty, invalid, denied, sending, partial, timeout/failure, offline, success, recovery (mark the ones that can't happen as N/A, e.g. offline for a local-only app). Two-sided products get journeys per audience
 - where contextual help goes: tooltips and helper text for unfamiliar metrics, settings, permissions and unavailable actions. **Errors and essential instructions stay inline, never only in a tooltip.**
 - the consequential actions that need preview, confirm or undo
 
-Minimize total effort, not raw clicks. Read `.agents/brand.md` / `.agents/design.md` (and a Graphical `GUI.md`) if they exist. For visual direction, route to a design skill from the table in `references/ux.md`: Zach Stevens' **brand** / **creative-direction** when there's no identity yet, **impeccable** or **frontend-design** for direction, **hallmark** so it doesn't look generated, **Emil Kowalski's skills** for interaction craft, **web-design-guidelines** or **swiftui-pro** for review. Don't invent a house style. Output a short design record: chosen direction, the states table, and what's still a proposal.
+Minimize total effort, not raw clicks. Read `.agents/brand.md` / `.agents/design.md` (and a Graphical `GUI.md`) if they exist. For visual direction, route to a design skill from the table in `references/ux.md`: Zach Stevens' **brand** / **creative-direction** when there's no identity yet, **impeccable** or **frontend-design** for direction, **hallmark** so it doesn't look generated, **Emil Kowalski's skills** for interaction craft, **web-design-guidelines** or **swiftui-pro** for review. Don't invent a house style. Output a short design record: chosen direction, the states table, the **UI bar** from `references/ui-quality.md` (latency budget and optimistic vs pending per primary action, keyboard map, motion inventory, help placements, component source), and what's still a proposal. For a custom interactive component shadcn/ui doesn't ship, or a UI an in-browser agent should operate, `references/ui-quality.md` says when to use Vercel's UI SDK.
 
 ## Step 3 — Define boundaries and trust
 
@@ -137,7 +137,7 @@ In **check** mode, the gaps can become work. If **improve** is installed, offer 
 - **loopify**: an opt-in schedule that starts an audit when a new model ships.
 - **skillify**: turn a repeated build lesson into a skill.
 - **launch** (marketing skills): everything after launch-ready.
-- **Design** (external, used if installed): Zach Stevens' design skills (brand, creative-direction, logo-design, design-principles, motion-design), impeccable, hallmark, Emil Kowalski's skills, frontend-design, web-design-guidelines, swiftui-pro, and the motion, 3D and game-dev skills. The full routing table is in `references/ux.md`.
+- **Design** (external, used if installed): Zach Stevens' design skills (brand, creative-direction, logo-design, design-principles, motion-design), impeccable, hallmark, Emil Kowalski's skills, frontend-design, web-design-guidelines, swiftui-pro, break-ui, apple-design, Vercel's ui-sdk, and the motion, 3D and game-dev skills. The full routing table is in `references/ux.md`.
 - **Security** (external, used if installed): Brie Russell's [cybersecurity-skills](https://github.com/briiirussell/cybersecurity-skills), routed by job in `references/trust.md`.
 - **analytics** and the **\*-performance-audit** skills: external specialists, used if installed.
 
@@ -148,6 +148,8 @@ In **check** mode, the gaps can become work. If **improve** is installed, offer 
 - **Credentials pasted into chat are leaked.** Recommend rotating them now. Don't use admin credentials; ask for a read-only role instead.
 
 - **Tooltips supplement, they don't hide.** "Put every error in a tooltip to save space" is wrong. Essentials stay inline, and a tooltip on a native disabled button is unreachable by keyboard.
+- **"Feels fast" needs a number.** Name the action, its budget and the time measured on a throttled run. "Make it feel like Linear" means latency budgets, keyboard paths, calm density and purposeful motion, not a copied look.
+- **A spinner isn't a state design.** Loading needs a show-delay, a minimum duration, the layout it resolves to, and progress plus cancel past 10 seconds. Code that renders a spinner proves none of that; a recorded run does.
 - **"Make it fast, add Redis everywhere" gets a baseline first.** No TTL or cache layer without measured repeated work and a complete key including the tenant and audience.
 - **Revoked access beats cache.** If a revoked user still gets a cached summary, that's a blocking isolation bug, and a TTL won't fix it.
 - **Backup ≠ restore.** Restore stays *not assessed* until someone restores to an isolated environment.

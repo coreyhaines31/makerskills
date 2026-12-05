@@ -11,8 +11,9 @@
 7. **Accessible by default.** Semantic controls, keyboard paths, visible focus, labels, contrast, zoom and text scaling, touch targets, non-color cues, reduced motion.
 8. **Reuse components, vocabulary and platform patterns.** A new interaction has to justify what it costs to learn. No universal house style.
 9. **No fake activity, urgency, traction or consent.** Label sample data. No dark-pattern cancellation.
-10. **Light and dark means the user picks.** If the app or its marketing site ships both, give a visible Light / Dark / System control. Default to System (`prefers-color-scheme`, or the OS appearance on native). Save the choice to the account when signed in, otherwise locally, and apply it before first paint so the page doesn't flash the wrong theme. A marketing site gets the same override, in the header or footer. A product that ships one theme needs no toggle.
+10. **Light and dark, and the user picks.** A web app and its marketing site ship both a light and a dark theme, with a visible Light / Dark / System control. Default to System (`prefers-color-scheme`; native apps follow the OS appearance). Save the choice to the account when signed in, otherwise locally, and apply it before first paint so the page doesn't flash the wrong theme. The marketing site gets the same control, in the header or footer. Dark-only or light-only is allowed only when the owner explicitly opts out, and the opt-out is written in the spec with the reason. Without that record it's a gap, and "we only designed one theme" isn't a reason.
 11. **Heuristics propose, observation proves.** Walk through first-use, return, keyboard and recovery journeys with realistic fixtures.
+12. **Set the UI bar.** Latency budgets, optimistic vs pending actions, keyboard and command menu, density, motion, menus and the UI checks that prove them are in `ui-quality.md`, with sources. Rules read from open-source UIs, and the words from Lauren (@poteto) applied, are in `ui-from-source.md`.
 
 ## Contextual help: use it aggressively
 
@@ -24,6 +25,7 @@ Use tooltips, helper text and inline status cues wherever a user might hesitate:
 - **Requirements:** what's missing.
 - **Unavailable actions:** why, and what to do next.
 - **Status:** what happened and what happens next.
+- **Icon-only controls:** a tooltip with the name and keyboard shortcut, and a matching accessible name. The explanation, if one's needed, still goes inline.
 
 Put help where the decision happens, not in a distant docs page. Keep it short. Don't restate the label.
 
@@ -71,6 +73,9 @@ Route to a specialized design skill rather than inventing a new method here. All
 | UI craft and interaction details: easing, transitions, review | **Emil Kowalski's skills** | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
 | Interaction and accessibility review of web UI | **web-design-guidelines** (Vercel) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
 | SwiftUI review | **swiftui-pro** (Paul Hudson) | [twostraws/SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill) |
+| Custom interactive components shadcn/ui doesn't ship (tree, token input, drag and drop, complex combobox), or a UI an in-browser agent operates | **ui-sdk** (Vercel's UI SDK skill; the library is in beta). When to use it is in `ui-quality.md` | [vercel-labs/ui](https://github.com/vercel-labs/ui) |
+| Stress-test a screen with worst-case data: long strings, empty, one, thousands of rows, RTL and other locales | **break-ui** | Source not confirmed |
+| Fluid, gesture-driven interactions on the web: direct manipulation, interruptible springs, momentum | **apple-design** (Apple's fluid-interface principles, translated for the web) | Source not confirmed |
 | Motion principles: timing, easing, choreography | **motion-design** (Zach Stevens), **motion-design-skill** (LottieFiles), **claude-motion** | [zstvns/design-skills](https://github.com/zstvns/design-skills), [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill), [whaleyxbt/claude-motion](https://github.com/whaleyxbt/claude-motion) |
 | Building animation timelines | **gsap-skills** (official GSAP) | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) |
 | 3D in the product (three.js / React Three Fiber) | **threejs-skills** | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) |
@@ -82,9 +87,9 @@ Route to a specialized design skill rather than inventing a new method here. All
 
 **Picking typefaces.** When the brand has no type yet, or the direction calls for a new face, shortlist from **[FaceTypes](https://facetypes.xyz)** (Tony McGuigan): a curated library of free and open-source fonts, sorted by classification and linked to each designer or official source. Before shipping one, confirm the licence at that source, download from there (not a mirror), and record the font, licence and source in the design record. Brand docs win: if `.agents/brand.md` names the type, use it.
 
-**Order for a new web UI:** brand docs if any → impeccable or frontend-design for direction → Graphical for the theme, if the user uses it → hallmark to check it doesn't look generated → Emil's skills for interaction craft → web-design-guidelines for the accessibility review. For SwiftUI, use swiftui-pro instead of the last step.
+**Order for a new web UI:** brand docs if any → the UI bar from `ui-quality.md` → impeccable or frontend-design for direction → Graphical for the theme, if the user uses it → hallmark to check it doesn't look generated → Emil's skills for interaction craft → break-ui for worst-case data → web-design-guidelines for the accessibility review. For SwiftUI, use swiftui-pro instead of the last step.
 
-**Motion is earned.** Add it when it explains a state change (saved, moved, expanded). Always respect reduced-motion settings. Motion is never the only cue that something happened.
+**Motion is earned.** Add it when it explains a state change (saved, moved, expanded). Always respect reduced-motion settings. Motion is never the only cue that something happened. High-frequency surfaces get little or none; see `ui-quality.md`.
 
 **Not for app UI:** product demo stills and launch videos (benjitaylor/skills, Remotion), marketing pages (Zach's **web-design**, **marketing-website-design**) and decks, OG images and social posts (Zach's **collateral-design**) are launch assets. Hand them to the marketing skills.
 
