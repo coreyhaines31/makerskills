@@ -6,6 +6,11 @@ All notable changes to `makerskills` are documented here. Format loosely follows
 
 ---
 
+## [Unreleased]
+
+### Added
+- **`product-manager` v0.9.0: UI quality bar.** New `references/ui-quality.md` sets a sourced bar for how an app feels, from Linear, Figma, Notion, Stripe, Vercel, Raycast and Apple: latency budgets per action (NN/g limits, Vercel's 500 ms mutations), optimistic updates that roll back while sends and payments stay pending, loading states that don't flicker, keyboard-first with a command menu, chrome that recedes, opinionated defaults, perceptual color with WCAG contrast floors, motion that explains where things went, safe-polygon submenus, and inline-first contextual help where icon-only controls get a tooltip with name and shortcut. Linear's Quality Wednesdays is the habit. Spec records a UI bar (latency budget, keyboard map, motion inventory, help placements, component source) using Felix Lee's loop; check and audit get UI checks that pass only on a recorded or scripted run. Stack guidance keeps shadcn/ui as the default and says when to reach for Vercel's UI SDK (beta, React 19+): components shadcn/ui doesn't ship, or a UI an in-browser agent operates through `createAgent` with `data-agent-confirm` on consequential actions. `ux.md` routes to `ui-sdk`, `break-ui` and `apple-design`. Adds "make it feel like Linear" as a trigger.
+
 ## [v1.20.0] — 2026-11-18
 
 ### Added
