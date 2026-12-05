@@ -25,6 +25,17 @@ Before calling it ready, exercise these failure modes: denied actor, revoked acc
 - **Operations:** actionable monitoring, privacy-safe logs, alert owner, cost guardrails, an incident runbook, degraded-mode behavior.
 - **Docs:** setup, use, update and uninstall; repo invariants and test commands for coding agents; security reporting and support contacts.
 - **Platform:** signing and notarization, mobile permissions and store requirements, extension permissions and updates. Actually submitting is a separate step.
+- **Agent surfaces** (if any ship): parity with the UI, the agent smoke test, and the `submit_feedback` tool. Method below.
+
+## Agent surface parity
+
+When the app ships an API, MCP server, CLI or SDK, check it against the UI. The rule is in `trust.md`.
+
+1. **List the UI actions** from routes, server actions, form handlers and components that mutate or fetch. Count them.
+2. **Map each one** to its API endpoint, MCP tool, CLI command and SDK method. Use the spec's capability matrix if there is one, but verify it against the code.
+3. **Report the counts:** N UI actions, M reachable per surface, K recorded exceptions. Zero actions examined is *not assessed*, not a pass.
+4. **Grade it.** A UI action with no agent mapping and no recorded exception is a **blocking gap**. An action that needs approval passes only if the approval flow exists. Different authorization on the agent path than the UI path is a trust gap, blocking if it's looser.
+5. **Run the agent smoke test.** Give an agent 3–5 realistic tasks the owner would do in the UI ("archive last month's finished projects", "invite Sam as a client to Acme"). Through MCP alone, in a sandbox, with a yes per the approvals table in SKILL.md. Record each task, the tools called, and the outcome. A task it couldn't finish is a gap, and should have produced a `submit_feedback` report.
 
 ## Status vocabulary
 
@@ -78,6 +89,7 @@ Scope: a collaborative web SaaS staging candidate at ref-17, checked from docs a
 | O4 event privacy | not assessed | Only the event plan doc was available | Analytics: sandbox payload check |
 | O5 agent write retry | pass | Repeated draft creation returns the same result | Eng |
 | O5 agent feedback tool | gap | MCP has no `submit_feedback`; agent reports of missing tools go nowhere | Eng: add it, routed to the triage inbox |
+| O5 agent parity | **gap, blocking** | 42 UI actions; API 42, MCP 17, CLI 30, 2 recorded exceptions. Smoke test: 2 of 4 tasks failed (no MCP tool to invite a client or archive) | Eng: add the missing MCP tools from the shared registry |
 | Performance: summary read | not assessed | One cold lab run, so not comparable | Perf: bounded comparable trials |
 | Restore | not assessed, blocking | Backup-success flag only | Ops: isolated restore drill |
 | Extension permissions | justified N/A | No extension ships | — |
