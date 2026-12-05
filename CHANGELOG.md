@@ -6,6 +6,11 @@ All notable changes to `makerskills` are documented here. Format loosely follows
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **`product-manager` v0.11.0: agent surfaces match the UI.** Follows v0.10.0 (UI quality bar). Whether to ship an API, MCP, CLI or SDK is still an applicability call, leaning yes for SaaS. Once any ships, every UI action is reachable through it, through the same policy, unless the spec records an exception with a reason. Actions that need a human get an approval flow instead of a gap. Spec mode writes a capability matrix and names one source of truth. Check and audit count UI actions per surface (zero examined is *not assessed*), treat unmapped actions as blocking, and run a 3–5 task agent smoke test through MCP alone.
+
 ## [v1.20.0] — 2026-11-18
 
 ### Added
