@@ -6,6 +6,11 @@ All notable changes to `makerskills` are documented here. Format loosely follows
 
 ---
 
+## [v1.21.1] — 2026-12-06
+
+### Changed
+- **`radar` v0.5.0:** Try existing Grok native X tools or the signed-in CLI before paid account polling. Documents keyword, semantic, account and thread search, bounded headless commands, metadata checks, plan quotas and fallback behavior. Adds an optional `x` keyword engine and updates doctor and scheduling guidance. The CLI recipe is source-checked; live verification requires an installed, authenticated CLI (#128).
+
 ## [v1.21.0] — 2026-12-05
 
 ### Added
