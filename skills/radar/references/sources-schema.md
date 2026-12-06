@@ -57,7 +57,7 @@ Every key can be overridden per source. A source that needs a different `auto_ca
 | `bluesky` | `handle`, `did` (cached at add-time), `min_likes`, `include_replies: false` |
 | `mastodon` | `handle` (`@user@instance`), `instance`, `account_id` (both cached at add-time) |
 | `linkedin` | `profile_url`, `company: true` for company pages (uses the `company/posts` endpoint) |
-| `keyword` | `query`, `engines: [web, hn, reddit, youtube]`, `recency_days` |
+| `keyword` | `query`, `engines: [web, hn, reddit, youtube, x, last30days]` (choose a subset), `recency_days`; `x` uses Grok first, then bird-search or configured `last30days` search fallbacks |
 
 ## Writing a `focus` that works
 
@@ -69,7 +69,7 @@ This field is the entire filter. Three rules:
 
 ## Picking the type when an account is on several platforms
 
-With the ScrapeCreators key in place, `x` is a first-class source type rather than a last resort — reliability is no longer the tiebreaker it was. If someone cross-posts to X and Bluesky, either works; prefer whichever they actually put effort into, and prefer `bluesky` on a pure tie since it's free.
+For `x`, try the existing Grok login first and retain ScrapeCreators as a fallback. If someone cross-posts to X and Bluesky, prefer whichever they actually put effort into; on a tie, Bluesky has a keyless public API without a plan allowance to manage.
 
 `linkedin` is the one type still worth hesitating over, and for a payload reason rather than an access one: the profile endpoint reliably returns post URLs and dates but often no body. Test the specific profile before adding it (see fetchers.md → linkedin).
 
