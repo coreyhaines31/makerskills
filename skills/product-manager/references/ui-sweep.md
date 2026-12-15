@@ -30,6 +30,7 @@ Each item is something to remove or shrink unless it changes what a user decides
 
 **Chrome**
 - Navigation holds navigation. Promo cards, "about this build" links and section labels like WORKSPACE go.
+- Check the header, sidebar (expanded and collapsed) and mobile drawer. With Profile closed, look for a stray Sign out link, button or icon. Open Profile by keyboard and by touch and verify Sign out is reachable there. Dismiss without ending the session.
 - Status pills that never change a decision (an always-on "Local preview") go.
 - One count per thing. A count in the header and the same count on the tab is one too many.
 - Dev and demo tools ("Load sample data") aren't primary actions once there's data. Move them to the empty state.
@@ -40,7 +41,7 @@ Each item is something to remove or shrink unless it changes what a user decides
 - Filters apply on change. An Apply button on a set of selects is a step nobody needs.
 
 **Phones**
-- Navigation folds into a slim bar with a menu. The menu still reaches everything the sidebar did, including sign-out and the workspace or account switcher.
+- Navigation folds into a slim bar with a menu. The menu still reaches everything the sidebar did, including Profile and the workspace or account switcher.
 - A focused detail view hides the page header and anything else above the content.
 - Filter panels fold behind a button.
 
