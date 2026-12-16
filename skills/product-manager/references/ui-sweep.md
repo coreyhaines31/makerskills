@@ -30,7 +30,8 @@ Each item is something to remove or shrink unless it changes what a user decides
 
 **Chrome**
 - Navigation holds navigation. Promo cards, "about this build" links and section labels like WORKSPACE go.
-- Check the header, sidebar (expanded and collapsed) and mobile drawer. With Profile closed, look for a stray Sign out link, button or icon. Open Profile by keyboard and by touch and verify Sign out is reachable there. Dismiss without ending the session.
+- Check the header, expanded and collapsed sidebar, and mobile drawer with a long email, a missing name and one versus multiple workspaces. The email should fit or truncate without displacing controls. Give an icon-only trigger an accessible account label. Check that Sign out is hidden until the menu opens.
+- Open the account menu by keyboard and by touch. Check the full identity, follow Profile settings, save a display name and reopen the menu. Verify the new name immediately and after reload, with the same login email and workspace. Check that dismissing preserves the session and Sign out ends it. In a demo or shared login, don't offer edits to a personal identity that doesn't exist.
 - Status pills that never change a decision (an always-on "Local preview") go.
 - One count per thing. A count in the header and the same count on the tab is one too many.
 - Dev and demo tools ("Load sample data") aren't primary actions once there's data. Move them to the empty state.
