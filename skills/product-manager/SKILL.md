@@ -2,7 +2,7 @@
 name: product-manager
 description: "When you want to plan, build, or check an app from idea through launch readiness — web, Apple, mobile, or extensions. Writes the brief, picks the stack (Next.js + TypeScript + Prisma by default, Swift on Apple), designs complete UX states, defines roles and agent access, measures before optimizing, and writes a readiness report where missing evidence is never a pass. Modes: spec (plan v1), check (launch readiness), audit (ranked improvements, incl. after a new model), sweep (strip UI noise), fleet (a list of apps). Triggers on \"/product-manager,\" \"act as my product manager,\" \"PM this app,\" \"build me an app,\" \"plan v1,\" \"spec this app,\" \"is this app ready to launch,\" \"launch readiness,\" \"audit my apps,\" \"what's missing before we ship,\" \"do a comprehensive audit,\" \"how could we improve my app,\" \"a new model just came out,\" \"make it feel like Linear,\" \"do a UI sweep,\" \"reduce UI noise.\" Not for launch or growth (see launch), integrations (see toolify), CI cost (see ci-audit), or a backlog (see project-manager)."
 metadata:
-  version: 0.12.1
+  version: 0.12.2
 ---
 
 # /product-manager — Take an app from idea to launch-ready
@@ -153,7 +153,7 @@ In **check** mode, the gaps can become work. If **improve** is installed, offer 
 - **Credentials pasted into chat are leaked.** Recommend rotating them now. Don't use admin credentials; ask for a read-only role instead.
 
 - **App screens run quiet.** A second headline, an eyebrow label, a slogan or a promo card in the navigation is marketing copy in a tool. Cut it unless it changes what someone does next.
-- **Give frequent tasks the most space.** Keep occasional account actions inside the Profile or Account menu. In signed-in web navigation, show Sign out only after that menu opens, including on phones. Keep a direct switch-account action when the wrong account blocks an invitation or sign-in.
+- **Make the signed-in account recognizable.** Use the user's email to open the account menu at the foot of the sidebar or in the existing header. Inside, show their display name and full email, link Profile settings to their editable personal details, and keep Sign out there, including on phones. Show a workspace switcher only for multiple memberships. Avoid repeating a personal workspace name as a second identity. Keep a direct switch-account action when the wrong account blocks an invitation or sign-in.
 - **A phone fix can break desktop.** Retake every screen at every width after a responsive change, not just the ones you meant to touch.
 - **Tooltips supplement, they don't hide.** "Put every error in a tooltip to save space" is wrong. Essentials stay inline, and a tooltip on a native disabled button is unreachable by keyboard.
 - **"Feels fast" needs a number.** Name the action, its budget and the time measured on a throttled run. "Make it feel like Linear" means latency budgets, keyboard paths, calm density and purposeful motion, not a copied look.
