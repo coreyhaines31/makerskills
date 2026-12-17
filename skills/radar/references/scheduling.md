@@ -115,10 +115,10 @@ echo "=== exit $? ===" >> "$LOG"
 
 The plist above already points at this script. Keep the shebang matched to the shell that holds your keys (`#!/bin/zsh` for `~/.zshenv`).
 
-Add a credential assertion near the top so a keyless run fails loudly instead of quietly degrading every source:
+Add a credential warning near the top. This checks only the paid fallback, not the Grok login; `doctor` must test Grok under this same scheduled environment:
 
 ```bash
-[ -n "${SCRAPECREATORS_API_KEY:-}" ] || echo "WARN: no ScrapeCreators key — X/LinkedIn will degrade" >> "$LOG"
+[ -n "${SCRAPECREATORS_API_KEY:-}" ] || echo "WARN: no ScrapeCreators key — LinkedIn and the paid X fallback are unavailable" >> "$LOG"
 ```
 
 ## Changing the schedule
