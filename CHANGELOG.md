@@ -6,10 +6,15 @@ All notable changes to `makerskills` are documented here. Format loosely follows
 
 ---
 
-## [v1.21.1] — 2026-12-06
+## [v1.22.1] — 2026-12-17
 
 ### Changed
 - **`radar` v0.5.0:** Try existing Grok native X tools or the signed-in CLI before paid account polling. Documents keyword, semantic, account and thread search, bounded headless commands, metadata checks, plan quotas and fallback behavior. Adds an optional `x` keyword engine and updates doctor and scheduling guidance. The CLI recipe is source-checked; live verification requires an installed, authenticated CLI (#128).
+
+## [v1.22.0] — 2026-12-12
+
+### Added
+- **`product-manager` v0.12.0: sweep mode.** New `references/ui-sweep.md` turns a UI cleanup into a repeatable run: inventory every route, screenshot each screen at 1440 and 375 px before reading code, confirm anything odd in code, write findings ordered from quick to larger with a fix each, then fix on a branch and retake every capture. A noise checklist covers what to cut from app screens (eyebrows, second headlines, slogans, promo cards in navigation, duplicate counts, dev tools as primary actions, Apply buttons on filters) and what phones need (a slim menu bar that still reaches sign-out and the account switcher). App screens default to quiet. A theme section covers adding light and dark to a single-theme app: count raw colors, map them to about 20 role tokens by property and lightness, `light-dark()` with a server-read cookie for no flash, and redeclaring tokens on light previews because Chrome resolves them where they're declared. The responsive check now retakes every screen at every width after a responsive change and checks the computed `display` of width-specific controls, after a phone-only toggle shipped visible on desktop. Learned from a sweep of UserValet's operator app.
 
 ## [v1.21.0] — 2026-12-05
 

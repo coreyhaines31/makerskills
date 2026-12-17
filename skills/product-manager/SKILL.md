@@ -1,8 +1,8 @@
 ---
 name: product-manager
-description: "When you want to plan, build, or check an app from idea through launch readiness — web, Apple, mobile, or extensions. Writes the brief, picks the stack (Next.js + TypeScript + Prisma by default, Swift on Apple), designs complete UX states, defines roles and agent access, measures performance before optimizing, and produces a readiness report where missing evidence is never a pass. Four modes: spec (plan v1), check (launch readiness), audit (ranked improvements, incl. what a new model changes), fleet (a named list of apps). Triggers on \"/product-manager,\" \"act as my product manager,\" \"PM this app,\" \"build me an app,\" \"plan v1,\" \"spec this app,\" \"is this app ready to launch,\" \"launch readiness,\" \"audit my apps,\" \"what's missing before we ship,\" \"do a comprehensive audit,\" \"how could we improve my app,\" \"a new model just came out,\" \"make it feel like Linear.\" Not for launch marketing or growth (see launch), integration plumbing (see toolify), CI cost (see ci-audit), or a backlog/kanban (see project-manager)."
+description: "When you want to plan, build, or check an app from idea through launch readiness — web, Apple, mobile, or extensions. Writes the brief, picks the stack (Next.js + TypeScript + Prisma by default, Swift on Apple), designs complete UX states, defines roles and agent access, measures before optimizing, and writes a readiness report where missing evidence is never a pass. Modes: spec (plan v1), check (launch readiness), audit (ranked improvements, incl. after a new model), sweep (strip UI noise), fleet (a list of apps). Triggers on \"/product-manager,\" \"act as my product manager,\" \"PM this app,\" \"build me an app,\" \"plan v1,\" \"spec this app,\" \"is this app ready to launch,\" \"launch readiness,\" \"audit my apps,\" \"what's missing before we ship,\" \"do a comprehensive audit,\" \"how could we improve my app,\" \"a new model just came out,\" \"make it feel like Linear,\" \"do a UI sweep,\" \"reduce UI noise.\" Not for launch or growth (see launch), integrations (see toolify), CI cost (see ci-audit), or a backlog (see project-manager)."
 metadata:
-  version: 0.11.0
+  version: 0.12.2
 ---
 
 # /product-manager — Take an app from idea to launch-ready
@@ -25,6 +25,7 @@ It ends at **launch-ready**, not launched. Promotion, SEO, launch posts and grow
 | **spec** | New app or v1 plan | Brief, stack, UX states, access model, test plan |
 | **check** | Existing app, "are we ready?" | Readiness report (read-only by default) |
 | **audit** | Existing app, "how could this be better?", or a new model just shipped | Ranked findings, model lens, comparison with the last audit (read-only) |
+| **sweep** | Existing app works but feels busy, or after a stretch of feature work | Every screen screenshotted at two widths, noise findings with a fix each, then fixes proven with the same captures |
 | **fleet** | A named list of apps | One short report per app + a cross-app summary |
 
 Ask which mode if it isn't obvious.
@@ -54,6 +55,10 @@ Skipping a step under time pressure is fine. Its rows become *not assessed*, nev
 | Submitting or publishing anything (notarization, store, deploy, posts) | The user runs it, or gives a yes naming the exact command. Check mode never submits on its own. Hold off if the credential it relies on was just leaked |
 
 Check for live keys in the test env and real addresses in fixtures before calling anything sandboxed. If a composed skill isn't installed, say so and use this skill's references.
+
+## Sweep mode
+
+Read `references/ui-sweep.md` and follow it. It skips the brief, trust, performance and model lenses and looks only at the screens: inventory every route, screenshot each at desktop and phone width, find what can go with its noise checklist, write findings ordered from quick to larger, and after a yes, fix them on a branch and retake every capture. The default volume is quiet unless the design record says otherwise. Missing light and dark themes is a finding here too.
 
 ## Audit mode
 
@@ -147,6 +152,9 @@ In **check** mode, the gaps can become work. If **improve** is installed, offer 
 - **Ask what the app ingests, not just what it stores.** Clipboard managers capture passwords, screenshot tools capture screens, and AI features capture prompts. Data the app collects from users is the first thing a threat model covers.
 - **Credentials pasted into chat are leaked.** Recommend rotating them now. Don't use admin credentials; ask for a read-only role instead.
 
+- **App screens run quiet.** A second headline, an eyebrow label, a slogan or a promo card in the navigation is marketing copy in a tool. Cut it unless it changes what someone does next.
+- **Make the signed-in account recognizable.** Use the user's email to open the account menu at the foot of the sidebar or in the existing header. Inside, show their display name and full email, link Profile settings to their editable personal details, and keep Sign out there, including on phones. Show a workspace switcher only for multiple memberships. Avoid repeating a personal workspace name as a second identity. Keep a direct switch-account action when the wrong account blocks an invitation or sign-in.
+- **A phone fix can break desktop.** Retake every screen at every width after a responsive change, not just the ones you meant to touch.
 - **Tooltips supplement, they don't hide.** "Put every error in a tooltip to save space" is wrong. Essentials stay inline, and a tooltip on a native disabled button is unreachable by keyboard.
 - **"Feels fast" needs a number.** Name the action, its budget and the time measured on a throttled run. "Make it feel like Linear" means latency budgets, keyboard paths, calm density and purposeful motion, not a copied look.
 - **A spinner isn't a state design.** Loading needs a show-delay, a minimum duration, the layout it resolves to, and progress plus cancel past 10 seconds. Code that renders a spinner proves none of that; a recorded run does.
