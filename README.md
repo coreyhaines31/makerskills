@@ -8,6 +8,8 @@ Built for founders and indie operators. Works with [Claude Code](https://claude.
 
 **Site:** [maker-skills.com](https://maker-skills.com)
 
+Browse every skill with examples and install steps at [maker-skills.com/skills](https://maker-skills.com/skills).
+
 ---
 
 ## Install
@@ -111,47 +113,47 @@ Not sure between two? The **skill's SKILL.md description** always includes trigg
 ### Meta — extend Claude Code (the `-ify` trifecta)
 | Skill | What |
 |---|---|
-| [`skillify`](./skills/skillify/SKILL.md) | Create, adapt, or update a skill in any sibling repo. Three modes: CREATE (from-chat / from-video / from-dump / from-scratch), ADAPT (port external skill with license check + attribution), UPDATE (improve existing skills with cross-skill propagation + semver discipline), TEST (role-play users through a skill and judge transcripts against a rubric). |
-| [`toolify`](./skills/toolify/SKILL.md) | Wire up an integration, API, MCP server, or third-party service into a Next.js or Rails project. Interactive wizard for auth, env vars, client wrapper, webhook handling, and smoke-test. |
-| [`loopify`](./skills/loopify/SKILL.md) | Set up an agent loop, cron-scheduled task, or recurring workflow. Judgment layer on top of `ScheduleWakeup` / `CronCreate` / `/loop` — picks pattern (dynamic / cron / one-shot), tunes delay for cache windows, enforces idempotency + bail-out conditions. |
+| [`skillify`](./skills/skillify/SKILL.md) · [page](https://maker-skills.com/skills/skillify) | Create, adapt, or update a skill in any sibling repo. Three modes: CREATE (from-chat / from-video / from-dump / from-scratch), ADAPT (port external skill with license check + attribution), UPDATE (improve existing skills with cross-skill propagation + semver discipline), TEST (role-play users through a skill and judge transcripts against a rubric). |
+| [`toolify`](./skills/toolify/SKILL.md) · [page](https://maker-skills.com/skills/toolify) | Wire up an integration, API, MCP server, or third-party service into a Next.js or Rails project. Interactive wizard for auth, env vars, client wrapper, webhook handling, and smoke-test. |
+| [`loopify`](./skills/loopify/SKILL.md) · [page](https://maker-skills.com/skills/loopify) | Set up an agent loop, cron-scheduled task, or recurring workflow. Judgment layer on top of `ScheduleWakeup` / `CronCreate` / `/loop` — picks pattern (dynamic / cron / one-shot), tunes delay for cache windows, enforces idempotency + bail-out conditions. |
 
 ### Decision & strategy
 | Skill | What |
 |---|---|
-| [`decide`](./skills/decide/SKILL.md) | 37signals decision framework (38 questions + house additions like Q39 opportunity cost, triaged to 6–8 per decision). Archives with revisit dates. |
-| [`business-brainstorm`](./skills/business-brainstorm/SKILL.md) | Pressure-test a new business or product on 9 dimensions. Composes with `deep-research` + `domain`. |
-| [`domain`](./skills/domain/SKILL.md) | 11-step .com domain hunt on Laura Roeder's "availability-first, never fall in love with a name" methodology. Multi-tool ensemble: Vercel CLI + whois (per-TLD) + Domainr API + Namecheap API + `rdap.org` (modern TLDs) + `agent-browser` for USPTO trademark screening + aftermarket click-throughs (HugeDomains / Afternic / Sedo / Dan). Handles bare-word + prefix/suffix brainstorming, budget filtering, negotiation guidance, and social handle checks. |
-| [`deep-research`](./skills/deep-research/SKILL.md) | Multi-source research with citations + archive. WebSearch, WebFetch, `agent-browser`, `/last30days`, memory. |
-| [`unstuck`](./skills/unstuck/SKILL.md) | The roadblock antidote. Classifies what kind of "no" you hit (assumption / framing / gatekeeper / tool / resource / physics), runs targeted lateral-thinking techniques from a 10-technique inventory, 10-angle minimum before evaluating. Agents run it on themselves before reporting any dead end. Upstream of `decide`. |
-| [`maker-council`](./skills/maker-council/SKILL.md) | Simulated personal board of advisors — Fried, Musk, Bezos, Jensen, Iger, Graham, Naval, Blakely, Cohen. Seats 3–5 by question type with a designated dissenter; members open blind, debate, and vote on a draft, grounded in documented frameworks (optional live-research pass). Returns scored options, the spread, the dissent, and a call; every round is kept. Custom members via config dir. |
+| [`decide`](./skills/decide/SKILL.md) · [page](https://maker-skills.com/skills/decide) | 37signals decision framework (38 questions + house additions like Q39 opportunity cost, triaged to 6–8 per decision). Archives with revisit dates. |
+| [`business-brainstorm`](./skills/business-brainstorm/SKILL.md) · [page](https://maker-skills.com/skills/business-brainstorm) | Pressure-test a new business or product on 9 dimensions. Composes with `deep-research` + `domain`. |
+| [`domain`](./skills/domain/SKILL.md) · [page](https://maker-skills.com/skills/domain) | 11-step .com domain hunt on Laura Roeder's "availability-first, never fall in love with a name" methodology. Multi-tool ensemble: Vercel CLI + whois (per-TLD) + Domainr API + Namecheap API + `rdap.org` (modern TLDs) + `agent-browser` for USPTO trademark screening + aftermarket click-throughs (HugeDomains / Afternic / Sedo / Dan). Handles bare-word + prefix/suffix brainstorming, budget filtering, negotiation guidance, and social handle checks. |
+| [`deep-research`](./skills/deep-research/SKILL.md) · [page](https://maker-skills.com/skills/deep-research) | Multi-source research with citations + archive. WebSearch, WebFetch, `agent-browser`, `/last30days`, memory. |
+| [`unstuck`](./skills/unstuck/SKILL.md) · [page](https://maker-skills.com/skills/unstuck) | The roadblock antidote. Classifies what kind of "no" you hit (assumption / framing / gatekeeper / tool / resource / physics), runs targeted lateral-thinking techniques from a 10-technique inventory, 10-angle minimum before evaluating. Agents run it on themselves before reporting any dead end. Upstream of `decide`. |
+| [`maker-council`](./skills/maker-council/SKILL.md) · [page](https://maker-skills.com/skills/maker-council) | Simulated personal board of advisors — Fried, Musk, Bezos, Jensen, Iger, Graham, Naval, Blakely, Cohen. Seats 3–5 by question type with a designated dissenter; members open blind, debate, and vote on a draft, grounded in documented frameworks (optional live-research pass). Returns scored options, the spread, the dissent, and a call; every round is kept. Custom members via config dir. |
 
 ### Knowledge & content consumption
 | Skill | What |
 |---|---|
-| [`second-brain`](./skills/second-brain/SKILL.md) | Karpathy LLM Wiki workflow over any markdown vault. Capture / compile / query / lint / connect / search. Personal-scope. |
-| [`company-brain`](./skills/company-brain/SKILL.md) | Team-scope sibling to second-brain. Structured raw dirs (people / companies / meetings / sops / decisions / customer-language / recurring-questions / sales-objections), multi-author attribution, sensitivity tagging, trust levels + a `/cb review` culling pass so unreviewed or deprecated info never poisons answers, optional auto-sync from Fathom / Gong / Granola / CRM. Backbone for a Company Brain Setup productized service. |
+| [`second-brain`](./skills/second-brain/SKILL.md) · [page](https://maker-skills.com/skills/second-brain) | Karpathy LLM Wiki workflow over any markdown vault. Capture / compile / query / lint / connect / search. Personal-scope. |
+| [`company-brain`](./skills/company-brain/SKILL.md) · [page](https://maker-skills.com/skills/company-brain) | Team-scope sibling to second-brain. Structured raw dirs (people / companies / meetings / sops / decisions / customer-language / recurring-questions / sales-objections), multi-author attribution, sensitivity tagging, trust levels + a `/cb review` culling pass so unreviewed or deprecated info never poisons answers, optional auto-sync from Fathom / Gong / Granola / CRM. Backbone for a Company Brain Setup productized service. |
 | [`radar`](./skills/radar/SKILL.md) | Standing surveillance on known sources — YouTube channels, RSS/blogs, subreddits, Hacker News, X, LinkedIn, keyword searches. Polls on a daily schedule (launchd or systemd), fetches only what's new (per-source state files), scores it against your stated focus, writes one digest to the vault, and auto-captures only what clears the bar. Everything else waits in the digest until you `promote` it. Fills `raw/` for `second-brain` to compile. |
-| [`read-book`](./skills/read-book/SKILL.md) | PDFs, EPUBs, MOBI, markdown — chapter-by-chapter notes, quotes, summaries, or spaced-rep study mode. |
-| [`watch-video`](./skills/watch-video/SKILL.md) | YouTube, Loom, Vimeo, Riverside, Zoom, MP4. Transcript / visual / multimodal (Gemini-native) modes. |
+| [`read-book`](./skills/read-book/SKILL.md) · [page](https://maker-skills.com/skills/read-book) | PDFs, EPUBs, MOBI, markdown — chapter-by-chapter notes, quotes, summaries, or spaced-rep study mode. |
+| [`watch-video`](./skills/watch-video/SKILL.md) · [page](https://maker-skills.com/skills/watch-video) | YouTube, Loom, Vimeo, Riverside, Zoom, MP4. Transcript / visual / multimodal (Gemini-native) modes. |
 | [`ingest`](./skills/ingest/SKILL.md) | Raw human input — call transcripts (Grain/Zoom/Granola/Fathom), client texts, emails, voice notes — extracted into decisions, action items (yours vs theirs), filed GitHub issues, vault captures, and a drafted-never-sent reply. Person→project routing via private `people.yaml`. |
 
 ### Output & creative
 | Skill | What |
 |---|---|
-| [`jab-hook`](./skills/jab-hook/SKILL.md) | Gary Vee's jab-jab-jab-right-hook rhythm applied to your portfolio rotation on X + LinkedIn via Typefully. |
-| [`slide-deck`](./skills/slide-deck/SKILL.md) | Branded React decks (Next.js). "Show, don't tell" narrative pitching, density modes, PPT conversion, Playwright export. |
+| [`jab-hook`](./skills/jab-hook/SKILL.md) · [page](https://maker-skills.com/skills/jab-hook) | Gary Vee's jab-jab-jab-right-hook rhythm applied to your portfolio rotation on X + LinkedIn via Typefully. |
+| [`slide-deck`](./skills/slide-deck/SKILL.md) · [page](https://maker-skills.com/skills/slide-deck) | Branded React decks (Next.js). "Show, don't tell" narrative pitching, density modes, PPT conversion, Playwright export. |
 
 ### Operations & utilities
 | Skill | What |
 |---|---|
-| [`project-manager`](./skills/project-manager/SKILL.md) | Kanban (5-column) + Eisenhower across your portfolio. Tool-agnostic adapters (Notion, GitHub, Plane, Linear, Obsidian, manual). |
-| [`personal-cfo`](./skills/personal-cfo/SKILL.md) | Personal financial scenarios — house purchase + rental forecasting, monthly cash flow, big-purchase decisions. Household scope. |
-| [`company-cfo`](./skills/company-cfo/SKILL.md) | Company / agency CFO workflow — monthly snapshots, weekly cash pulse, scenario projector. Transaction-sum EOM methodology, categorization discipline, forward forecasting. Pulls from bank + payment processor + payroll + expense-mgmt via `toolify`-wired integrations. Team scope. |
+| [`project-manager`](./skills/project-manager/SKILL.md) · [page](https://maker-skills.com/skills/project-manager) | Kanban (5-column) + Eisenhower across your portfolio. Tool-agnostic adapters (Notion, GitHub, Plane, Linear, Obsidian, manual). |
+| [`personal-cfo`](./skills/personal-cfo/SKILL.md) · [page](https://maker-skills.com/skills/personal-cfo) | Personal financial scenarios — house purchase + rental forecasting, monthly cash flow, big-purchase decisions. Household scope. |
+| [`company-cfo`](./skills/company-cfo/SKILL.md) · [page](https://maker-skills.com/skills/company-cfo) | Company / agency CFO workflow — monthly snapshots, weekly cash pulse, scenario projector. Transaction-sum EOM methodology, categorization discipline, forward forecasting. Pulls from bank + payment processor + payroll + expense-mgmt via `toolify`-wired integrations. Team scope. |
 | [`product-manager`](./skills/product-manager/SKILL.md) | Take an app from brief to launch-ready across web, Apple, mobile and extensions. Spec / check / audit / sweep / fleet modes. Sweep mode screenshots every screen at desktop and phone width and strips the noise. Audit mode ranks improvements with evidence and adds a new-model lens, so you can re-audit the app whenever a model ships. Better-model test, default stack (Next.js + TypeScript + Prisma + Better Auth, Swift on Apple), full UX state tables with contextual help, a sourced UI quality bar (latency budgets, keyboard-first, UI checks that need a recorded run), roles and agent access with negative tests, measure-before-cache performance, and a readiness report where missing evidence is never a pass. Stops at launch-ready; growth goes to marketing. |
 | [`ci-audit`](./skills/ci-audit/SKILL.md) | Find and fix wasted GitHub Actions time across a repo or portfolio. A stdlib script measures queue / setup / run per job, billed minutes (per-job rounding, macOS 10×) and cron runs per month. Checks for silently broken scheduled pipelines first, ranks fixes by minutes saved, and ships them as small PRs with warm-cache before/after numbers. |
 | [`dispute-evidence`](./skills/dispute-evidence/SKILL.md) | Instrument an app so chargebacks and refund fights have real rows: sign-in logs, content views/downloads, checkout ToS consent + policy version, mail message ids, dispute webhook alerts, admin evidence export, and a log-retention recommendation. Never auto-submits to Stripe; never silently changes refund windows. Worked example: Swipe Files PR #97. |
-| [`paste`](./skills/paste/SKILL.md) | Clean terminal output for 9 destinations (Slack, Notion, Twitter, LinkedIn, email, GitHub, plain, HTML). Secret-detection first. |
-| [`social-fetch`](./skills/social-fetch/SKILL.md) | Pull any social post by URL across 10 platforms (X, LinkedIn, IG, TikTok, Bluesky, Reddit, Mastodon, Threads, HN). Strategy chain with free + paid fallbacks. |
+| [`paste`](./skills/paste/SKILL.md) · [page](https://maker-skills.com/skills/paste) | Clean terminal output for 9 destinations (Slack, Notion, Twitter, LinkedIn, email, GitHub, plain, HTML). Secret-detection first. |
+| [`social-fetch`](./skills/social-fetch/SKILL.md) · [page](https://maker-skills.com/skills/social-fetch) | Pull any social post by URL across 10 platforms (X, LinkedIn, IG, TikTok, Bluesky, Reddit, Mastodon, Threads, HN). Strategy chain with free + paid fallbacks. |
 | [`castmate`](./skills/castmate/SKILL.md) | Pull in the right model for the right job. Delegate a task to one agent CLI (optionally with write access), fan a prompt out to several for independent read-only reviews, or run rounds where castmates challenge each other's findings. Calls the official CLIs you already have (Claude, Codex, Gemini, Amp, OpenCode, Cursor, Kiro, Antigravity); models and groups live in your config dir, and any new model ID passes straight through. Adapted from [counselors](https://github.com/aarondfrancis/counselors) (MIT). |
 
 ---
