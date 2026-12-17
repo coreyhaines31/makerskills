@@ -2,7 +2,7 @@
 name: radar
 description: "When you want to monitor known sources on a schedule and feed the good stuff into your second brain. Configure sources once (YouTube, RSS/newsletters, subreddits, Hacker News, Bluesky, Mastodon, X, LinkedIn, keyword searches); each run fetches only what's new, scores it against your stated focus, writes one digest to the vault, and auto-captures high-signal items into raw/. Everything else waits in the digest until you promote it. Modes — run, digest, promote, add / sources / pause, doctor, schedule (daily launchd or systemd job). Triggers on \"/radar,\" \"run my radar,\" \"check my sources,\" \"what's new from my sources,\" \"add a source,\" \"monitor this channel,\" \"watch this subreddit,\" \"track this account,\" \"daily digest,\" \"promote item 4,\" \"radar doctor.\" Complements second-brain (radar fills raw/, second-brain compiles it) and deep-research (standing surveillance vs a one-off dive)."
 metadata:
-  version: 0.4.0
+  version: 0.5.0
 ---
 
 # /radar — Standing surveillance on the sources you care about
@@ -72,10 +72,10 @@ Rules that matter more than they look:
 - **A failing source never fails the run.** Catch per-source errors, mark the source `degraded` with the error text, and carry on. A dead RSS feed must not cost you the YouTube results.
 - **Cap per source** at `max_items_per_source` (default 15). If a source blew past the cap, say so in the digest — it usually means the lookback is too wide or the source got noisy.
 - **Filter to new** by ID against the state file's `seen` list, then by `published` against the lookback window. Both, not either: IDs catch re-publishes, dates catch feeds that recycle IDs.
-- **Every type has a dependable path now** — the free ones (youtube / rss / hn / bluesky / mastodon / reddit) plus X and LinkedIn via ScrapeCreators at ~$0.002 a call. A source that still exhausts its chain is marked `degraded` and skipped; don't retry in a loop, don't let it block the digest.
-- **Filter X by `created_at`, never by position.** ScrapeCreators returns pinned and high-engagement tweets interleaved with recent ones — a single verified call put a 2024 tweet second. Trusting the order makes radar "discover" years-old posts as new.
+- **Try Grok first for X searches** when its CLI is installed and signed in, or its native X tools are already available. This uses the existing plan's quota without separate X API credits. Keep ScrapeCreators and the existing fallbacks for unavailable or failed searches. A source that exhausts its chain is marked `degraded` and skipped; don't retry in a loop or let it block the digest.
+- **Filter X by publication time, never by position.** ScrapeCreators' `created_at` can put pinned and high-engagement tweets among recent ones — a single verified call put a 2024 tweet second. Check Grok's returned timestamps too.
 - **Watch the credit balance.** Every ScrapeCreators response carries `credits_remaining`; record it in the run record and warn in the digest below ~1,000.
-- **Check credentials once, at the start.** Resolve `AUTH_TOKEN`/`CT0` and any paid keys (env → OS keychain) before fetching, and skip the source types that need what's missing rather than discovering it per-item. `references/fetchers.md` → "Credentials" has the resolution order.
+- **Check credentials once, at the start.** Check the existing Grok login and resolve `AUTH_TOKEN`/`CT0` and paid keys (env → OS keychain) before fetching. Skip unavailable strategies, rather than a source with another working path. `references/fetchers.md` → "Credentials" has the resolution order.
 
 ### Step 3 — Score
 
@@ -187,7 +187,7 @@ Health-check without writing anything to the vault:
 1. Config parses; every source has `id`, `type`, `focus`; IDs are unique.
 2. Env: `SECOND_BRAIN_VAULT` set and the vault writable; vault is a git repo with a remote; `MAKERSKILLS_CONFIG` set.
 3. Every enabled source test-fetches (in parallel), reporting per-source OK / degraded / broken with the actual error.
-4. Credentials, and **where each resolved from** (env vs OS keychain vs absent), plus `credits_remaining` for ScrapeCreators. `$SCRAPECREATORS_API_KEY` is the one that matters — it carries X and LinkedIn. No key is required for youtube / rss / hn / bluesky / mastodon / reddit. **Check it under the shell that exports it**: a key in `~/.zshenv` is invisible to a bash probe, which reports a false negative.
+4. Credentials, and **where each resolved from** (env vs OS keychain vs absent), plus `credits_remaining` for ScrapeCreators. Check Grok availability and a bounded X search separately from paid credentials: a missing `$SCRAPECREATORS_API_KEY` must not skip a working Grok path. Report missing login or quota without exposing credentials. No key is required for youtube / rss / hn / bluesky / mastodon / reddit. **Check under the shell that exports keys**: a key in `~/.zshenv` is invisible to a bash probe, which reports a false negative.
 5. The scheduled job (launchd on macOS, systemd timer on Linux) is loaded, and its last exit status.
 
 Output a fix list, most-broken first. Run this before blaming the skill for a quiet morning.

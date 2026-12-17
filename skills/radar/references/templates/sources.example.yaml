@@ -88,7 +88,7 @@ sources:
     tags: [tracerkit]
     enabled: true
 
-  # ---- X account (reliable via ScrapeCreators; ~1 credit per poll) --------
+  # ---- X account (Grok first; ScrapeCreators fallback) -------------------
   - id: x-example
     type: x
     target: "@example"
@@ -120,7 +120,7 @@ sources:
     type: keyword
     target: "AI marketing agents"
     query: "AI marketing agents"
-    engines: [web, hn]   # also available: youtube, last30days (deep but slow)
+    engines: [web, hn]   # also available: x (Grok first), youtube, last30days
     recency_days: 2
     list_at: 4
     focus: >
