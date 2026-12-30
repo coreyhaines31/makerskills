@@ -164,14 +164,16 @@ Endpoint exact path may differ — verify in ScrapeCreators docs on first use.
 
 ### Strategy 5 — Apify scraper (PAID)
 
-Requires `$APIFY_API_TOKEN`. Use the `apify/twitter-scraper` actor or a community equivalent.
+Requires `$APIFY_API_TOKEN`. Use the `khadinakbar/x-tweet-scraper` actor: `tweetIds` takes a status URL or a numeric tweet ID.
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/<actor-id>/run-sync-get-dataset-items" \
+curl -X POST "https://api.apify.com/v2/acts/khadinakbar~x-tweet-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_API_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"tweetUrls": ["<url>"], "maxItems": 1}'
+  -d '{"tweetIds": ["<url>"]}'
 ```
+
+One row per tweet: `text`, `full_text`, `author_handle`, `author_name`, `author_followers`, `author_verified`, `created_at`, `like_count`, `retweet_count`, `reply_count`, `quote_count`, `view_count`, `media_urls`, `url`. For replies to that tweet, send `{"repliesToTweets": ["<url>"]}`.
 
 ---
 
@@ -261,7 +263,16 @@ curl -s "https://api.scrapecreators.com/v1/tiktok/video?url=<encoded-url>" \
 
 ### Strategy 3 — Apify (PAID)
 
-Use `apify/tiktok-scraper` actor.
+Requires `$APIFY_API_TOKEN`. Use the `khadinakbar/tiktok-video-scraper` actor: `videoUrls` takes a full video URL or a short `vm.tiktok.com` link.
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/khadinakbar~tiktok-video-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"videoUrls": ["<url>"]}'
+```
+
+One row per video: `caption`, `createdAt`, `authorUsername`, `authorNickname`, `authorFollowerCount`, `playCount`, `likeCount`, `commentCount`, `shareCount`, `collectCount`, `videoUrl`, `coverUrl`. Set `"getTranscript": true` when you need the spoken words.
 
 ---
 
@@ -281,7 +292,16 @@ Check ScrapeCreators docs for Threads endpoint — coverage varies.
 
 ### Strategy 3 — Apify (PAID)
 
-Use a Threads scraper actor (search Apify marketplace).
+Requires `$APIFY_API_TOKEN`. Use the `khadinakbar/threads-posts-scraper` actor: `startUrls` takes a post URL, or a handle for a profile's recent posts. Set `repliesPerPost` to `0` for the post only.
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/khadinakbar~threads-posts-scraper/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"startUrls": ["<url>"], "repliesPerPost": 0}'
+```
+
+One row per post: `text`, `publishedAt`, `authorUsername`, `authorName`, `authorFollowers`, `authorVerified`, `likeCount`, `replyCount`, `repostCount`, `quoteCount`, `viewCount`, `media`, `postUrl`. With the default `repliesPerPost` of 3, a post URL also returns up to 3 reply rows (`recordType: "reply"`).
 
 ---
 
